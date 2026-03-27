@@ -1,0 +1,309 @@
+/* =====================================================
+   DriveEasy Car Rental — Custom Stylesheet
+   ===================================================== */
+
+/* Google Font: Inter */
+:root {
+    --cr-primary:      #4F46E5;
+    --cr-primary-dk:   #3730A3;
+    --cr-secondary:    #0EA5E9;
+    --cr-success:      #10B981;
+    --cr-warning:      #F59E0B;
+    --cr-danger:       #EF4444;
+    --cr-dark:         #0F172A;
+    --cr-surface:      #FFFFFF;
+    --cr-bg:           #F8FAFC;
+    --cr-border:       #E2E8F0;
+    --cr-text-muted:   #64748B;
+    --cr-shadow:       0 4px 24px rgba(15,23,42,0.10);
+    --cr-shadow-lg:    0 8px 48px rgba(15,23,42,0.14);
+    --cr-radius:       1rem;
+    --cr-radius-sm:    0.5rem;
+}
+
+/* ── Base ─────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--cr-bg);
+    color: var(--cr-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+/* ── Navbar ──────────────────────────────────────── */
+.cr-navbar {
+    background: linear-gradient(135deg, var(--cr-primary) 0%, var(--cr-primary-dk) 100%);
+    box-shadow: 0 2px 20px rgba(79,70,229,0.30);
+    padding: 0.75rem 0;
+}
+
+.cr-navbar .navbar-brand {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+}
+
+.cr-navbar .nav-link {
+    color: rgba(255,255,255,0.80) !important;
+    font-weight: 500;
+    border-radius: var(--cr-radius-sm);
+    padding: 0.4rem 0.75rem !important;
+    transition: all 0.2s;
+}
+
+.cr-navbar .nav-link:hover,
+.cr-navbar .nav-link.active {
+    color: #fff !important;
+    background: rgba(255,255,255,0.15);
+}
+
+/* Avatar */
+.cr-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* ── Cards ───────────────────────────────────────── */
+.cr-card {
+    background: var(--cr-surface);
+    border: 1px solid var(--cr-border);
+    border-radius: var(--cr-radius);
+    box-shadow: var(--cr-shadow);
+}
+
+/* Car cards */
+.cr-car-card {
+    background: var(--cr-surface);
+    border: 1px solid var(--cr-border);
+    border-radius: var(--cr-radius);
+    box-shadow: var(--cr-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.cr-car-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--cr-shadow-lg);
+}
+
+.cr-car-header {
+    background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+    border-bottom: 1px solid var(--cr-border);
+}
+
+.cr-price-tag {
+    text-align: right;
+    line-height: 1.2;
+}
+
+.cr-spec-badge {
+    display: inline-flex;
+    align-items: center;
+    background: var(--cr-bg);
+    border: 1px solid var(--cr-border);
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* ── Hero Banner ─────────────────────────────────── */
+.cr-hero-banner {
+    background: linear-gradient(135deg, var(--cr-primary) 0%, var(--cr-secondary) 100%);
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cr-hero-banner::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    top: -80px;
+    right: -60px;
+}
+
+/* ── Icon Circles ─────────────────────────────────── */
+.cr-icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cr-primary), var(--cr-secondary));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cr-icon-circle.cr-icon-success {
+    background: linear-gradient(135deg, var(--cr-success), #059669);
+}
+
+.cr-icon-circle.cr-icon-warning {
+    background: linear-gradient(135deg, var(--cr-warning), #D97706);
+}
+
+.cr-icon-circle.cr-icon-primary {
+    background: linear-gradient(135deg, var(--cr-primary), var(--cr-secondary));
+}
+
+/* ── Stat Cards ────────────────────────────────────── */
+.cr-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--cr-surface);
+    border: 1px solid var(--cr-border);
+    border-radius: var(--cr-radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--cr-shadow);
+    transition: transform 0.2s;
+}
+
+.cr-stat-card:hover { transform: translateY(-2px); }
+
+.cr-stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--cr-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.cr-stat-blue .cr-stat-icon  { background: #EEF2FF; color: var(--cr-primary); }
+.cr-stat-green .cr-stat-icon { background: #ECFDF5; color: var(--cr-success); }
+.cr-stat-yellow .cr-stat-icon{ background: #FFFBEB; color: var(--cr-warning); }
+
+.cr-stat-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--cr-dark);
+}
+
+.cr-stat-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--cr-text-muted);
+    margin-top: 2px;
+}
+
+/* ── Action Cards (Dashboard) ────────────────────── */
+.cr-action-card {
+    background: var(--cr-surface);
+    border: 2px dashed var(--cr-border);
+    border-radius: var(--cr-radius);
+    transition: all 0.25s;
+}
+
+.cr-action-card:hover {
+    border-style: solid;
+    border-color: var(--cr-primary);
+    box-shadow: var(--cr-shadow);
+    transform: translateY(-2px);
+}
+
+/* ── Info Boxes (Booking card) ────────────────────── */
+.cr-info-box {
+    background: var(--cr-bg);
+    border: 1px solid var(--cr-border);
+    border-radius: var(--cr-radius-sm);
+    padding: 0.5rem 0.75rem;
+}
+
+.cr-info-box.cr-info-highlight {
+    border-color: rgba(79,70,229,0.25);
+    background: #EEF2FF;
+}
+
+.cr-info-label { font-size: 0.7rem; font-weight: 600; color: var(--cr-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.cr-info-value { font-size: 0.9rem; font-weight: 600; color: var(--cr-dark); margin-top: 2px; }
+
+/* ── Booking status header ───────────────────────── */
+.cr-booking-header { border-bottom: 1px solid var(--cr-border); }
+
+/* ── Dashboard greeting ──────────────────────────── */
+.cr-dashboard-greeting { padding-top: 0.5rem; }
+
+/* ── Password strength meter ─────────────────────── */
+.cr-password-strength {
+    height: 4px;
+    border-radius: 2px;
+    transition: width 0.3s, background 0.3s;
+}
+
+/* ── Footer ──────────────────────────────────────── */
+.footer {
+    background: var(--cr-dark);
+    color: rgba(255,255,255,0.75);
+    margin-top: 4rem;
+}
+
+.footer-brand {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+}
+
+/* ── Tables ──────────────────────────────────────── */
+.table th { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
+.table tbody tr { transition: background 0.15s; }
+
+/* ── Form styling ────────────────────────────────── */
+.form-control:focus, .form-select:focus {
+    border-color: var(--cr-primary);
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+}
+
+.input-group-text {
+    border-color: var(--cr-border);
+}
+
+/* ── Buttons ─────────────────────────────────────── */
+.btn-primary {
+    background: var(--cr-primary);
+    border-color: var(--cr-primary);
+}
+
+.btn-primary:hover {
+    background: var(--cr-primary-dk);
+    border-color: var(--cr-primary-dk);
+}
+
+/* ── Alerts ──────────────────────────────────────── */
+.alert { border-radius: var(--cr-radius-sm); border: none; }
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 576px) {
+    .cr-hero-banner { min-height: 130px; padding: 2rem 1rem !important; }
+    .cr-stat-card { padding: 1rem; }
+    .cr-stat-value { font-size: 1.3rem; }
+}

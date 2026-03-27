@@ -1,0 +1,15 @@
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Database
+*.sqlite
+database/car_rental.sqlite
+
+# Log files
+*.log
